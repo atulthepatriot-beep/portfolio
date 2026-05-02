@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Atul Kumar Singh — Filmmaker & Storyteller</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #f9f8f5;
+    --ink: #1a1917;
+    --muted: #6b6860;
+    --accent: #1a1917;
+    --rule: #dddbd5;
+    --card: #ffffff;
+    --highlight: #c8a96e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(249,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 4rem; right: 4rem;
+    height: 1px; background: var(--rule);
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--highlight);
+    margin-bottom: 1.2rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--highlight);
+  }
+  .hero-desc {
+    max-width: 540px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.8rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    transition: all 0.25s;
+    background: transparent;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn-fill { background: var(--ink); color: var(--bg); }
+  .btn-fill:hover { background: transparent; color: var(--ink); }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    margin: 0 4rem;
+  }
+  .stat {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    opacity: 0; animation: fadeUp 0.7s forwards;
+  }
+  .stat:nth-child(1) { animation-delay: 0.9s; }
+  .stat:nth-child(2) { animation-delay: 1.0s; }
+  .stat:nth-child(3) { animation-delay: 1.1s; }
+  .stat:nth-child(4) { animation-delay: 1.2s; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .stat-num span { color: var(--highlight); }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 4rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--highlight);
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .section-rule {
+    flex: 1; height: 1px; background: var(--rule); margin-left: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+    font-size: 0.98rem;
+  }
+  .about-text p strong { color: var(--ink); font-weight: 500; }
+  .about-facts { display: flex; flex-direction: column; gap: 0; }
+  .fact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.88rem;
+  }
+  .fact-row:first-child { border-top: 1px solid var(--rule); }
+  .fact-key {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fact-val { color: var(--ink); font-weight: 400; }
+
+  /* ── WORK ── */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .work-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 2rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .work-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--highlight);
+    transition: height 0.3s;
+  }
+  .work-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .work-card:hover::before { height: 100%; }
+  .work-card-tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--highlight);
+    margin-bottom: 0.8rem;
+  }
+  .work-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .work-card-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .work-card-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .work-card-stat {
+    display: inline-block;
+    background: #f3f1ec;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    margin-right: 0.4rem;
+  }
+  .work-link {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .work-link:hover { color: var(--highlight); border-color: var(--highlight); }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .exp-item:first-child { border-top: 1px solid var(--rule); }
+  .exp-left {}
+  .exp-period {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+  }
+  .exp-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .exp-badge {
+    display: inline-block;
+    background: var(--highlight);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    margin-top: 0.4rem;
+  }
+  .exp-right {}
+  .exp-role {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .exp-note {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--highlight);
+    margin-bottom: 0.6rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 300;
+    padding: 0.25rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--highlight);
+    font-size: 0.7rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-group {
+    padding: 1.8rem;
+    border: 1px solid var(--rule);
+    background: var(--card);
+  }
+  .skill-group-title {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--highlight);
+    margin-bottom: 1rem;
+  }
+  .skill-tag {
+    display: inline-block;
+    background: #f3f1ec;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--ink);
+    margin: 0.2rem 0.2rem 0 0;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+  .contact-text em { font-style: italic; color: var(--highlight); }
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+  .contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contact-row:first-child { border-top: 1px solid var(--rule); }
+  .contact-platform {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact-link {
+    font-size: 0.88rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--highlight); color: var(--highlight); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    section { padding: 3rem 1.5rem; }
+    .stats { grid-template-columns: repeat(2,1fr); margin: 0 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Atul Kumar Singh</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Filmmaker · Storyteller · Script Writer</p>
+  <h1 class="hero-name">Atul Kumar<br><em>Singh</em></h1>
+  <p class="hero-desc">
+    Self-taught creator with 12.2M+ audio plays and 300K+ video views. I write stories people can't stop consuming — across audio platforms, short films, and viral digital content. Fluent in Hindi and English. One-person crew.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-fill" href="#work">View My Work</a>
+    <a class="btn" href="#contact">Get In Touch</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">12.2<span>M+</span></div>
+    <div class="stat-label">Audio Plays</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">300<span>K+</span></div>
+    <div class="stat-label">Video Views</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">221<span>+</span></div>
+    <div class="stat-label">Scripts Written</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3<span>×</span></div>
+    <div class="stat-label">Rehired by Pocket FM</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-label">01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>self-taught filmmaker and storyteller</strong> from Lucknow, currently pursuing a medical degree while building a career in content creation and filmmaking.</p>
+      <p>What started with writing 166 episodes for a crime audio drama became a journey into <strong>12.2 million listens</strong>, viral reels, and independent short films — all without a single formal class in film or writing.</p>
+      <p>I believe the best stories come from <strong>obsession, not education</strong>. My medical background gives me a unique lens on human psychology and behaviour that I bring into every narrative I craft.</p>
+      <p>Whether it's a serialised audio drama, a viral short reel, or a silent short film — <strong>I build it alone, from concept to final cut.</strong></p>
+    </div>
+    <div class="about-facts reveal">
+      <div class="fact-row">
+        <span class="fact-key">Based In</span>
+        <span class="fact-val">Lucknow, Uttar Pradesh</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-key">Languages</span>
+        <span class="fact-val">Hindi & English (equally fluent)</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-key">Specialisation</span>
+        <span class="fact-val">Episodic Writing, Short Film, Reels</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-key">Approach</span>
+        <span class="fact-val">One-person crew — end to end</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-key">Education</span>
+        <span class="fact-val">B.H.M.S. — Medical College, Lucknow</span>
+      </div>
+      <div class="fact-row">
+        <span class="fact-key">Available For</span>
+        <span class="fact-val">Freelance, Collaborations, Full-time</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" style="background:#ffffff; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);">
+  <div class="section-header reveal">
+    <span class="section-label">02</span>
+    <h2 class="section-title">Selected Work</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="work-grid">
+
+    <div class="work-card reveal">
+      <div class="work-card-tag">Audio Drama · Hindi · Pocket FM</div>
+      <div class="work-card-title">Samarlok Ka Soorma</div>
+      <div class="work-card-meta">Korean Novel Adaptation · 2022–2023</div>
+      <div class="work-card-desc">Adapted a Korean novel into a full-length Hindi audio serial. Built episodic arcs from scratch, translated cultural context, and engineered binge-listening through sustained emotional continuity.</div>
+      <span class="work-card-stat">12.2M+ Plays</span>
+      <span class="work-card-stat">Hindi</span>
+      <br/>
+      <a class="work-link" href="https://www.youtube.com/watch?v=k5bo44pzaDU&t=685s" target="_blank">View Project ↗</a>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-tag">Short Film · Director · Writer</div>
+      <div class="work-card-title">The Last Voice Note</div>
+      <div class="work-card-meta">Independent Short Film · Solo Production</div>
+      <div class="work-card-desc">A minimalist short film exploring unspoken emotion through a voice-note narrative. Written, directed, shot and edited entirely solo. Psychological undertones, emotional realism, no dialogue.</div>
+      <span class="work-card-stat">Solo Crew</span>
+      <span class="work-card-stat">Minimalist</span>
+      <br/>
+      <a class="work-link" href="https://www.youtube.com/watch?v=k5bo44pzaDU&t=685s" target="_blank">Watch Film ↗</a>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-tag">Short-Form Reel · Original Concept</div>
+      <div class="work-card-title">Exam Ek Scam Hai</div>
+      <div class="work-card-meta">Instagram Original · 2024</div>
+      <div class="work-card-desc">Completely original concept — written, shot and edited independently. Tapped into a culturally resonant topic with a sharp hook and punchy storytelling that drove mass organic reach.</div>
+      <span class="work-card-stat">300K+ Views</span>
+      <span class="work-card-stat">Viral</span>
+      <br/>
+      <a class="work-link" href="https://www.instagram.com/reel/DUijpmRkn4o/?igsh=MTFwcThremt4Y2dtMA==" target="_blank">Watch Reel ↗</a>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-tag">Audio Drama · English · Kuku FM</div>
+      <div class="work-card-title">Blue Eyes Blonde Hairs</div>
+      <div class="work-card-meta">10-Episode Docu-Drama · Jan 2023</div>
+      <div class="work-card-desc">Wrote and edited a complete 10-episode US English docu-drama for Kuku FM. Demonstrated bilingual versatility — polished English-language content for an international narrative format.</div>
+      <span class="work-card-stat">10 Episodes</span>
+      <span class="work-card-stat">English</span>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-tag">Audio Drama · Hindi · Pocket FM</div>
+      <div class="work-card-title">Rocky — The Committed Criminal</div>
+      <div class="work-card-meta">Long-form Serial · Aug–Nov 2020</div>
+      <div class="work-card-desc">The project that started it all. Wrote and edited 166+ episodes of a crime audio drama — building character arcs, narrative consistency, and the serialised storytelling instincts that led to being rehired twice more.</div>
+      <span class="work-card-stat">166+ Episodes</span>
+      <span class="work-card-stat">Crime Drama</span>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-card-tag">Script · Collaboration</div>
+      <div class="work-card-title">Broken Live-In Relationship</div>
+      <div class="work-card-meta">Script for The Uncurtained Studio</div>
+      <div class="work-card-desc">Scripted a socially relevant narrative exploring the emotional complexity of modern live-in relationships. Written for and produced by The Uncurtained Studio.</div>
+      <span class="work-card-stat">Social Drama</span>
+      <br/>
+      <a class="work-link" href="https://www.youtube.com/watch?v=RdDbDRbEUlE" target="_blank">Watch ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-label">03</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Nov 2023 – Dec 2023</div>
+        <div class="exp-company">Pocket FM</div>
+        <div><span class="exp-badge">3rd Contract</span></div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Script Writer</div>
+        <div class="exp-note">Rehired for consistent quality and reliable delivery</div>
+        <ul class="exp-bullets">
+          <li>Wrote and revised 55+ scripts with high-impact openings engineered for instant listener hook</li>
+          <li>Crafted dialogue and pacing aligned with Pocket FM's binge-listening platform patterns</li>
+          <li>Drove listener retention through structured emotional arcs and disciplined pacing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Aug 2022 – Jul 2023</div>
+        <div class="exp-company">Pocket FM</div>
+        <div><span class="exp-badge">2nd Contract</span></div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Script Writer — Novel Adaptation</div>
+        <div class="exp-note">Trusted with a full-scale Korean novel adaptation</div>
+        <ul class="exp-bullets">
+          <li>Adapted Korean novel into Hindi audiobook 'Samarlok Ka Soorma' — 12.2M+ total plays</li>
+          <li>Built episodic arcs from scratch to maximise emotional investment and binge listening</li>
+          <li>Translated foreign narrative into culturally resonant Hindi storytelling</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Jan 2023</div>
+        <div class="exp-company">Kuku FM</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Script Writer — English Docu-Drama</div>
+        <ul class="exp-bullets">
+          <li>Wrote 10-episode US English docu-drama 'Blue Eyes Blonde Hairs'</li>
+          <li>Demonstrated bilingual versatility — polished English content for international format</li>
+          <li>Focused on narrative clarity and sustained engagement across all episodes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Aug 2020 – Nov 2020</div>
+        <div class="exp-company">Pocket FM</div>
+        <div><span class="exp-badge">1st Contract</span></div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Script Writer — Where It Began</div>
+        <ul class="exp-bullets">
+          <li>Wrote 166+ episodes for 'Rocky – The Committed Criminal'</li>
+          <li>Built serialised narrative consistency and character depth at scale</li>
+          <li>Developed the storytelling instincts that led to two more contracts</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section style="background:#ffffff; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);">
+  <div class="section-header reveal">
+    <span class="section-label">04</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Writing & Narrative</div>
+      <span class="skill-tag">Episodic Scriptwriting</span>
+      <span class="skill-tag">Novel Adaptation</span>
+      <span class="skill-tag">Screenwriting</span>
+      <span class="skill-tag">Dialogue Writing</span>
+      <span class="skill-tag">Story Structuring</span>
+      <span class="skill-tag">Hook–Retention–Payoff</span>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Filmmaking & Production</div>
+      <span class="skill-tag">Direction</span>
+      <span class="skill-tag">Cinematography</span>
+      <span class="skill-tag">Video Editing</span>
+      <span class="skill-tag">Solo Production</span>
+      <span class="skill-tag">Short Film</span>
+      <span class="skill-tag">Short-Form Content</span>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Languages & Formats</div>
+      <span class="skill-tag">Hindi (Native)</span>
+      <span class="skill-tag">English (Fluent)</span>
+      <span class="skill-tag">Audio Drama</span>
+      <span class="skill-tag">Docu-Drama</span>
+      <span class="skill-tag">Social Commentary</span>
+      <span class="skill-tag">Crime / Thriller</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-label">05</span>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="contact-text">Have a story that needs to be <em>told well?</em> Let's talk.</p>
+      <a class="btn btn-fill" href="mailto:atulthepatriot@gmail.com">Send An Email</a>
+    </div>
+    <div class="contact-links reveal">
+      <div class="contact-row">
+        <span class="contact-platform">Email</span>
+        <a class="contact-link" href="mailto:atulthepatriot@gmail.com">atulthepatriot@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-platform">Phone</span>
+        <a class="contact-link" href="tel:+918887752578">+91 88877 52578</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-platform">LinkedIn</span>
+        <a class="contact-link" href="https://linkedin.com/in/atul-singh-5a0b44111" target="_blank">in/atul-singh-5a0b44111</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-platform">Short Film</span>
+        <a class="contact-link" href="https://www.youtube.com/watch?v=k5bo44pzaDU&t=685s" target="_blank">Watch on YouTube</a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-platform">Instagram Reel</span>
+        <a class="contact-link" href="https://www.instagram.com/reel/DUijpmRkn4o/" target="_blank">Exam Ek Scam Hai</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Atul Kumar Singh &nbsp;·&nbsp; Lucknow, India &nbsp;·&nbsp; Filmmaker · Storyteller · Script Writer</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
